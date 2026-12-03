@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-apple-blue: #0071E3;
+  --color-apple-blue-hover: #0077ED;
+  --color-apple-blue-soft: #E8F1FC;
+  --color-apple-dark: #1D1D1F;
+  --color-apple-gray: #6E6E73;
+  --color-apple-light: #F5F5F7;
+  --color-apple-line: #D2D2D7;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Tool carousel: two identical tracks, so moving -50% loops seamlessly */
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-apple-dark font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-apple-blue ring-offset-2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
